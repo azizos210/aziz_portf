@@ -1,0 +1,441 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>🧪 Test Chat Projets</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css" />
+  <link href="https://fonts.googleapis.com/css2?family=Space+Grotesk:wght@400;500;600;700;800&family=Fira+Code:wght@400;500&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --primary: #6366f1; --secondary: #ec4899; --accent: #14b8a6;
+      --success: #22c55e; --danger: #ef4444; --warning: #f59e0b;
+      --bg-primary: #0a0a0f; --bg-secondary: #13131a; --bg-tertiary: #1a1a24;
+      --bg-glass: rgba(255,255,255,0.05);
+      --text-primary: #ffffff; --text-secondary: #a1a1aa; --text-muted: #71717a;
+      --radius-sm:8px; --radius-md:12px; --radius-lg:16px;
+      --radius-xl:24px; --radius-full:9999px;
+      --font-primary:'Space Grotesk',sans-serif; --font-code:'Fira Code',monospace;
+      --z-modal:5000;
+    }
+    * { margin:0; padding:0; box-sizing:border-box; }
+    body {
+      font-family: var(--font-primary);
+      background: var(--bg-primary);
+      color: var(--text-primary);
+      min-height: 100vh;
+      padding: 2rem;
+    }
+    body::before {
+      content:'';
+      position:fixed; inset:0;
+      background:
+        radial-gradient(circle at 20% 50%, rgba(99,102,241,.12) 0%, transparent 50%),
+        radial-gradient(circle at 80% 80%, rgba(236,72,153,.12) 0%, transparent 50%);
+      z-index:-1;
+    }
+
+    /* ── PAGE HEADER ── */
+    .test-header {
+      text-align:center;
+      margin-bottom:3rem;
+    }
+    .test-header h1 {
+      font-size:2.5rem; font-weight:900;
+      background:linear-gradient(135deg,var(--primary),var(--secondary));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      background-clip:text;
+      margin-bottom:.5rem;
+    }
+    .test-header p { color:var(--text-muted); font-size:1rem; }
+
+    /* ── RÉSULTATS DE TEST ── */
+    .test-results {
+      max-width:900px; margin:0 auto 3rem;
+      display:grid; grid-template-columns:repeat(auto-fit,minmax(200px,1fr));
+      gap:1rem;
+    }
+    .test-result-card {
+      background:rgba(255,255,255,.04);
+      border:1px solid rgba(255,255,255,.08);
+      border-radius:var(--radius-md);
+      padding:1.2rem;
+      display:flex; flex-direction:column; gap:.5rem;
+    }
+    .test-result-card.pass { border-color:rgba(34,197,94,.4); background:rgba(34,197,94,.06); }
+    .test-result-card.fail { border-color:rgba(239,68,68,.4); background:rgba(239,68,68,.06); }
+    .test-result-card .trc-icon { font-size:1.5rem; }
+    .test-result-card .trc-name { font-weight:700; font-size:.9rem; }
+    .test-result-card .trc-detail { font-size:.78rem; color:var(--text-muted); }
+
+    /* ── SECTION PROJETS SIMULÉE ── */
+    .projects-section {
+      max-width:1200px; margin:0 auto;
+    }
+    .section-label {
+      text-align:center; margin-bottom:2rem;
+    }
+    .section-label h2 {
+      font-size:1.8rem; font-weight:800;
+      background:linear-gradient(135deg,var(--text-primary),var(--text-secondary));
+      -webkit-background-clip:text; -webkit-text-fill-color:transparent;
+      background-clip:text;
+    }
+    .section-label p { color:var(--text-muted); margin-top:.5rem; font-size:.9rem; }
+
+    /* ── GRILLE PROJETS ── */
+    .projects-grid {
+      display:grid;
+      grid-template-columns:repeat(auto-fill,minmax(280px,1fr));
+      gap:1.5rem;
+      margin-bottom:2rem;
+    }
+  </style>
+  <!-- Importer le CSS du portfolio -->
+  <link rel="stylesheet" href="style.css" />
+</head>
+<body>
+
+  <!-- ── HEADER ── -->
+  <div class="test-header">
+    <h1>🧪 Test Chat Projets</h1>
+    <p>Vérification complète du moteur de chat · Cliquez sur <strong>"Discuter"</strong> pour tester</p>
+  </div>
+
+  <!-- ── RÉSULTATS AUTOMATIQUES ── -->
+  <div class="test-results" id="testResults">
+    <div class="test-result-card" id="tr-db">
+      <span class="trc-icon">⏳</span>
+      <span class="trc-name">Base de données</span>
+      <span class="trc-detail">PROJECTS_DB chargée</span>
+    </div>
+    <div class="test-result-card" id="tr-engine">
+      <span class="trc-icon">⏳</span>
+      <span class="trc-name">Moteur de réponse</span>
+      <span class="trc-detail">findAnswer() disponible</span>
+    </div>
+    <div class="test-result-card" id="tr-dom">
+      <span class="trc-icon">⏳</span>
+      <span class="trc-name">DOM Chat</span>
+      <span class="trc-detail">Éléments HTML présents</span>
+    </div>
+    <div class="test-result-card" id="tr-inline">
+      <span class="trc-icon">⏳</span>
+      <span class="trc-name">Chat Inline</span>
+      <span class="trc-detail">InlineChat disponible</span>
+    </div>
+    <div class="test-result-card" id="tr-answers">
+      <span class="trc-icon">⏳</span>
+      <span class="trc-name">Réponses IA</span>
+      <span class="trc-detail">10 questions testées</span>
+    </div>
+    <div class="test-result-card" id="tr-projects">
+      <span class="trc-icon">⏳</span>
+      <span class="trc-name">4 Projets</span>
+      <span class="trc-detail">Tous les projets chargés</span>
+    </div>
+  </div>
+
+  <!-- ── SECTION PROJETS SIMULÉE ── -->
+  <div class="projects-section">
+    <div class="section-label">
+      <h2>Mes Réalisations</h2>
+      <p>Cliquez sur <strong>Discuter</strong> ou survolez une carte pour tester le chat</p>
+    </div>
+
+    <div class="projects-grid" id="projectsGrid">
+
+      <!-- Projet 1 -->
+      <div class="project-card" data-category="ai" data-project="studyflow-desktop">
+        <div class="project-img">
+          <img src="image/java.jpg" alt="StudyFlow Desktop" class="project-real-img"
+               onerror="this.style.display='none'" />
+          <div class="project-overlay">
+            <a href="https://github.com/azizos210" target="_blank" class="pov-btn">
+              <i class="fab fa-github"></i> Code
+            </a>
+            <button class="pov-btn pov-chat-btn" data-project="studyflow-desktop">
+              <i class="fas fa-comment-dots"></i> Chat IA
+            </button>
+          </div>
+          <div class="project-category-badge">IA · Desktop</div>
+        </div>
+        <div class="project-info">
+          <div class="project-tags">
+            <span class="ptag" style="background:rgba(248,152,32,.12);color:#f89820;border:1px solid rgba(248,152,32,.25)">Java 17</span>
+            <span class="ptag" style="background:rgba(97,218,251,.12);color:#61dafb;border:1px solid rgba(97,218,251,.25)">JavaFX</span>
+            <span class="ptag ptag-python">Python</span>
+            <span class="ptag" style="background:rgba(255,160,0,.12);color:#ffa000;border:1px solid rgba(255,160,0,.25)">ML</span>
+          </div>
+          <h3>StudyFlow — Application Desktop IA</h3>
+          <p>JavaFX + OpenCV + RandomForest + WhatsApp Bot + Stripe</p>
+          <div class="project-footer">
+            <a href="https://github.com/azizos210" target="_blank" class="pf-link">
+              <i class="fab fa-github"></i> GitHub
+            </a>
+            <button class="pf-chat-btn" data-project="studyflow-desktop">
+              <i class="fas fa-robot"></i> Discuter
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Projet 2 -->
+      <div class="project-card" data-category="web" data-project="studyflow-web">
+        <div class="project-img">
+          <img src="image/symfony.jpg" alt="StudyFlow Web" class="project-real-img"
+               onerror="this.style.display='none'" />
+          <div class="project-overlay">
+            <a href="https://github.com/ihebayari123/StudyFlow" target="_blank" class="pov-btn">
+              <i class="fab fa-github"></i> Code
+            </a>
+            <button class="pov-btn pov-chat-btn" data-project="studyflow-web">
+              <i class="fas fa-comment-dots"></i> Chat IA
+            </button>
+          </div>
+          <div class="project-category-badge">Web · IA</div>
+        </div>
+        <div class="project-info">
+          <div class="project-tags">
+            <span class="ptag" style="background:rgba(0,0,0,.3);color:#fff;border:1px solid rgba(255,255,255,.15)">Symfony</span>
+            <span class="ptag ptag-python">Python</span>
+            <span class="ptag" style="background:rgba(255,160,0,.12);color:#ffa000;border:1px solid rgba(255,160,0,.25)">Keras</span>
+          </div>
+          <h3>Studyflow — Gestion du Stress Étudiant</h3>
+          <p>Symfony MVC + Keras + Stripe + WhatsApp</p>
+          <div class="project-footer">
+            <a href="https://github.com/ihebayari123/StudyFlow" target="_blank" class="pf-link">
+              <i class="fab fa-github"></i> GitHub
+            </a>
+            <button class="pf-chat-btn" data-project="studyflow-web">
+              <i class="fas fa-robot"></i> Discuter
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Projet 3 -->
+      <div class="project-card" data-category="reseau" data-project="reseau">
+        <div class="project-img">
+          <img src="image/rx.png" alt="Réseau" class="project-real-img"
+               onerror="this.style.display='none'" />
+          <div class="project-overlay">
+            <a href="https://github.com/azizos210" target="_blank" class="pov-btn">
+              <i class="fab fa-github"></i> Code
+            </a>
+            <button class="pov-btn pov-chat-btn" data-project="reseau">
+              <i class="fas fa-comment-dots"></i> Chat IA
+            </button>
+          </div>
+          <div class="project-category-badge">Réseau</div>
+        </div>
+        <div class="project-info">
+          <div class="project-tags">
+            <span class="ptag" style="background:rgba(0,119,182,.12);color:#0077b6;border:1px solid rgba(0,119,182,.25)">GNS3</span>
+            <span class="ptag" style="background:rgba(69,123,157,.12);color:#457b9d;border:1px solid rgba(69,123,157,.25)">Cisco</span>
+            <span class="ptag" style="background:rgba(230,57,70,.12);color:#e63946;border:1px solid rgba(230,57,70,.25)">VLAN</span>
+          </div>
+          <h3>Projet Réseau — Administration & Sécurité</h3>
+          <p>GNS3 + Cisco IOS + OSPF/RIP + VLANs + ACL</p>
+          <div class="project-footer">
+            <a href="https://github.com/azizos210" target="_blank" class="pf-link">
+              <i class="fab fa-github"></i> GitHub
+            </a>
+            <button class="pf-chat-btn" data-project="reseau">
+              <i class="fas fa-robot"></i> Discuter
+            </button>
+          </div>
+        </div>
+      </div>
+
+      <!-- Projet 4 -->
+      <div class="project-card" data-category="pfe" data-project="cancer">
+        <div class="project-img">
+          <img src="image/issat.jpg" alt="Cancer" class="project-real-img"
+               onerror="this.style.display='none'" />
+          <div class="project-overlay">
+            <a href="https://github.com/azizos210" target="_blank" class="pov-btn">
+              <i class="fab fa-github"></i> Code
+            </a>
+            <button class="pov-btn pov-chat-btn" data-project="cancer">
+              <i class="fas fa-comment-dots"></i> Chat IA
+            </button>
+          </div>
+          <div class="project-category-badge">PFE · IA</div>
+        </div>
+        <div class="project-info">
+          <div class="project-tags">
+            <span class="ptag ptag-python">Python</span>
+            <span class="ptag ptag-flask">Flask</span>
+            <span class="ptag" style="background:rgba(255,160,0,.12);color:#ffa000;border:1px solid rgba(255,160,0,.25)">Deep Learning</span>
+          </div>
+          <h3>Détection du Cancer de la Peau — PFE</h3>
+          <p>Flask + CNN ResNet50 + HAM10000 + MySQL</p>
+          <div class="project-footer">
+            <a href="https://github.com/azizos210" target="_blank" class="pf-link">
+              <i class="fab fa-github"></i> GitHub
+            </a>
+            <button class="pf-chat-btn" data-project="cancer">
+              <i class="fas fa-robot"></i> Discuter
+            </button>
+          </div>
+        </div>
+      </div>
+
+    </div>
+
+    <!-- ── CHAT INLINE ── -->
+    <div class="inline-chat-wrapper" id="inlineChatWrapper" aria-hidden="true">
+      <div class="inline-chat-panel" id="inlineChatPanel">
+        <div class="icp-header">
+          <div class="icp-header-left">
+            <div class="icp-avatar" id="icpAvatar"><i class="fas fa-robot"></i></div>
+            <div class="icp-info">
+              <span class="icp-name" id="icpName">Assistant Projet</span>
+              <span class="icp-status"><span class="icp-dot"></span>En ligne · Prêt à répondre</span>
+            </div>
+          </div>
+          <div class="icp-header-right">
+            <a class="icp-action-btn" id="icpGithub" href="#" target="_blank" title="GitHub"><i class="fab fa-github"></i></a>
+            <button class="icp-action-btn" id="icpExport" title="Exporter"><i class="fas fa-download"></i></button>
+            <button class="icp-action-btn icp-close" id="icpClose" title="Fermer"><i class="fas fa-times"></i></button>
+          </div>
+        </div>
+        <div class="icp-tags" id="icpTags"></div>
+        <div class="icp-messages" id="icpMessages" role="log" aria-live="polite"></div>
+        <div class="icp-suggestions" id="icpSuggestions"></div>
+        <div class="icp-input-area">
+          <div class="icp-input-wrap">
+            <input id="icpInput" class="icp-input" type="text"
+                   placeholder="Posez une question sur ce projet..." maxlength="200" autocomplete="off" />
+            <button class="icp-send" id="icpSend" aria-label="Envoyer">
+              <i class="fas fa-paper-plane"></i>
+            </button>
+          </div>
+          <div class="icp-footer-hint">
+            <span><kbd>Enter</kbd> envoyer</span>
+            <span><kbd>Esc</kbd> fermer</span>
+            <span><kbd>Ctrl+E</kbd> exporter</span>
+          </div>
+        </div>
+      </div>
+    </div>
+
+  </div><!-- /projects-section -->
+
+  <!-- ── CONSOLE DE TEST ── -->
+  <div style="max-width:900px;margin:3rem auto 0;background:rgba(0,0,0,.5);border:1px solid rgba(255,255,255,.08);border-radius:16px;overflow:hidden;">
+    <div style="padding:.8rem 1.2rem;background:rgba(255,255,255,.03);border-bottom:1px solid rgba(255,255,255,.06);display:flex;align-items:center;gap:.8rem;">
+      <span style="width:12px;height:12px;border-radius:50%;background:#ef4444;display:inline-block;"></span>
+      <span style="width:12px;height:12px;border-radius:50%;background:#f59e0b;display:inline-block;"></span>
+      <span style="width:12px;height:12px;border-radius:50%;background:#22c55e;display:inline-block;"></span>
+      <span style="color:var(--text-muted);font-size:.82rem;margin-left:.5rem;">Console de test — chat-projects.js</span>
+    </div>
+    <div id="testConsole" style="padding:1.2rem;font-family:var(--font-code);font-size:.82rem;line-height:1.8;max-height:300px;overflow-y:auto;color:#a1a1aa;"></div>
+  </div>
+
+  <script src="chat-projects.js"></script>
+  <script>
+  // ── TESTS AUTOMATIQUES ──────────────────────────────
+  const cons = document.getElementById('testConsole');
+  function log(msg, type) {
+    const colors = { ok:'#22c55e', err:'#ef4444', info:'#6366f1', warn:'#f59e0b' };
+    const icons  = { ok:'✅', err:'❌', info:'ℹ️', warn:'⚠️' };
+    cons.innerHTML += `<div style="color:${colors[type]||'#a1a1aa'}">${icons[type]||'▸'} ${msg}</div>`;
+    cons.scrollTop = cons.scrollHeight;
+  }
+
+  function setCard(id, pass, detail) {
+    const el = document.getElementById(id);
+    if (!el) return;
+    el.className = 'test-result-card ' + (pass ? 'pass' : 'fail');
+    el.querySelector('.trc-icon').textContent = pass ? '✅' : '❌';
+    if (detail) el.querySelector('.trc-detail').textContent = detail;
+  }
+
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      log('=== DÉMARRAGE DES TESTS ===', 'info');
+
+      // Test 1 : PROJECTS_DB
+      const engine = window._ChatEngine;
+      if (engine && engine.PROJECTS_DB) {
+        const keys = Object.keys(engine.PROJECTS_DB);
+        setCard('tr-db', true, keys.length + ' projets chargés');
+        log('PROJECTS_DB OK — projets: ' + keys.join(', '), 'ok');
+      } else {
+        setCard('tr-db', false, 'PROJECTS_DB manquant');
+        log('PROJECTS_DB introuvable dans window._ChatEngine', 'err');
+      }
+
+      // Test 2 : Moteur findAnswer
+      if (engine && typeof engine.findAnswer === 'function') {
+        const r = engine.findAnswer('technologies utilisées', 'studyflow-desktop');
+        setCard('tr-engine', !!r, r ? 'findAnswer() répond' : 'Réponse vide');
+        log('findAnswer("technologies") → ' + (r ? r.substring(0,60)+'...' : 'null'), r ? 'ok' : 'err');
+      } else {
+        setCard('tr-engine', false, 'findAnswer() manquant');
+        log('findAnswer() non disponible', 'err');
+      }
+
+      // Test 3 : DOM Chat
+      const domOk = !!(
+        document.getElementById('inlineChatWrapper') &&
+        document.getElementById('icpMessages') &&
+        document.getElementById('icpInput') &&
+        document.getElementById('icpSend')
+      );
+      setCard('tr-dom', domOk, domOk ? 'Tous les éléments présents' : 'Éléments manquants');
+      log('DOM Chat: ' + (domOk ? 'OK' : 'MANQUANT'), domOk ? 'ok' : 'err');
+
+      // Test 4 : InlineChat
+      const inlineOk = !!(window.InlineChat && typeof window.InlineChat.open === 'function');
+      setCard('tr-inline', inlineOk, inlineOk ? 'InlineChat.open() prêt' : 'InlineChat manquant');
+      log('window.InlineChat: ' + (inlineOk ? 'OK' : 'MANQUANT'), inlineOk ? 'ok' : 'err');
+
+      // Test 5 : 10 questions automatiques
+      if (engine && engine.findAnswer) {
+        const tests = [
+          ['technologies utilisées', 'studyflow-desktop'],
+          ['fonctionnalités', 'studyflow-desktop'],
+          ['architecture', 'studyflow-web'],
+          ['base de données', 'studyflow-web'],
+          ['modèle IA', 'cancer'],
+          ['précision', 'cancer'],
+          ['VLANs', 'reseau'],
+          ['protocoles', 'reseau'],
+          ['github', 'studyflow-desktop'],
+          ['installation', 'cancer']
+        ];
+        let passed = 0;
+        tests.forEach(([q, pid]) => {
+          const r = engine.findAnswer(q, pid);
+          if (r) {
+            passed++;
+            log(`Q:"${q}" [${pid}] → ${r.substring(0,50)}...`, 'ok');
+          } else {
+            log(`Q:"${q}" [${pid}] → AUCUNE RÉPONSE`, 'warn');
+          }
+        });
+        setCard('tr-answers', passed >= 8, passed + '/10 questions répondues');
+        log(`Résultat: ${passed}/10 questions avec réponse`, passed >= 8 ? 'ok' : 'warn');
+      }
+
+      // Test 6 : 4 projets
+      if (engine && engine.PROJECTS_DB) {
+        const expected = ['studyflow-desktop','studyflow-web','reseau','cancer'];
+        const allOk = expected.every(k => engine.PROJECTS_DB[k]);
+        setCard('tr-projects', allOk, allOk ? 'Tous les 4 projets OK' : 'Projets manquants');
+        expected.forEach(k => {
+          const p = engine.PROJECTS_DB[k];
+          log(`Projet "${k}": ${p ? p.name + ' (' + p.tags.length + ' tags)' : 'MANQUANT'}`, p ? 'ok' : 'err');
+        });
+      }
+
+      log('=== FIN DES TESTS ===', 'info');
+
+    }, 800);
+  });
+  </script>
+</body>
+</html>
