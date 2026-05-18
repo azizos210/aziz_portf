@@ -408,23 +408,45 @@ const portfolioUrl = document.getElementById('portfolioUrl');
 const downloadQR = document.getElementById('downloadQR');
 const copyUrl = document.getElementById('copyUrl');
 
-// Générer le QR Code
-function generateQRCode() {
-  const currentUrl = window.location.href;
-  
-  if (portfolioUrl) {
-    portfolioUrl.textContent = currentUrl;
+// URL publique du portfolio (GitHub Pages)
+const PORTFOLIO_PUBLIC_URL = 'https://azizos210.github.io/aziz_portf/';
+
+// Retourne l'URL publique si dispo, sinon l'URL courante
+function getPortfolioUrl() {
+  const loc = window.location.href;
+  // Si on est en local (file:// ou localhost), forcer l'URL GitHub Pages
+  if (loc.startsWith('file://') || loc.includes('localhost') || loc.includes('127.0.0.1')) {
+    return PORTFOLIO_PUBLIC_URL;
   }
-  
-  // Utiliser l'API QR Code gratuite
-  const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(currentUrl)}`;
-  
+  // Sinon utiliser l'URL réelle (hébergement externe, etc.)
+  return loc;
+}
+
+// Générer le QR Code
+function generateQRCode(customUrl) {
+  const targetUrl = customUrl || getPortfolioUrl();
+
+  if (portfolioUrl) {
+    portfolioUrl.textContent = targetUrl;
+  }
+
+  // Utiliser l'API QR Code gratuite — taille 300x300, correction d'erreur haute (H)
+  const qrApiUrl = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&ecc=H&data=${encodeURIComponent(targetUrl)}`;
+
   if (qrCodeImg && qrLoading) {
+    qrLoading.style.display = 'flex';
+    qrCodeImg.style.display = 'none';
+
     qrCodeImg.onload = () => {
       qrLoading.style.display = 'none';
       qrCodeImg.style.display = 'block';
     };
-    
+
+    qrCodeImg.onerror = () => {
+      qrLoading.style.display = 'none';
+      qrCodeImg.alt = 'Erreur de génération du QR Code';
+    };
+
     qrCodeImg.src = qrApiUrl;
   }
 }
@@ -442,16 +464,16 @@ if (downloadQR) {
 // Copier l'URL
 if (copyUrl) {
   copyUrl.addEventListener('click', async () => {
-    const url = window.location.href;
-    
+    const url = getPortfolioUrl();
+
     try {
       await navigator.clipboard.writeText(url);
-      
+
       // Feedback visuel
       const originalText = copyUrl.innerHTML;
       copyUrl.innerHTML = '<i class="fas fa-check"></i> Copié !';
       copyUrl.style.background = 'linear-gradient(135deg, #22c55e, #16a34a)';
-      
+
       setTimeout(() => {
         copyUrl.innerHTML = originalText;
         copyUrl.style.background = '';
@@ -462,6 +484,8 @@ if (copyUrl) {
     }
   });
 }
+
+// Bouton "Générer" avec URL personnalisée — géré dans le bloc QR CODE CUSTOM INPUT plus bas
 
 // Générer le QR Code au chargement
 if (qrCodeImg) {
@@ -1203,14 +1227,12 @@ const generateQRBtn = document.getElementById('generateQR');
 
 if (qrUrlInput && generateQRBtn) {
   generateQRBtn.addEventListener('click', () => {
-    const url = qrUrlInput.value.trim();
-    if (!url) {
-      showToast('Entrez une URL valide', 'error', 2500);
-      return;
-    }
-    try { new URL(url); } catch {
-      showToast('URL invalide — ex: https://mon-site.com', 'error', 2500);
-      return;
+    const url = qrUrlInput.value.trim() || getPortfolioUrl();
+    if (qrUrlInput.value.trim()) {
+      try { new URL(url); } catch {
+        showToast('URL invalide — ex: https://mon-site.com', 'error', 2500);
+        return;
+      }
     }
     const qrImg = document.getElementById('qrCodeImg');
     const qrLoad = document.getElementById('qrLoading');
@@ -1223,7 +1245,7 @@ if (qrUrlInput && generateQRBtn) {
         qrImg.style.display  = 'block';
         showToast('QR Code généré ! 🎉', 'success', 2000);
       };
-      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&data=${encodeURIComponent(url)}`;
+      qrImg.src = `https://api.qrserver.com/v1/create-qr-code/?size=300x300&ecc=H&data=${encodeURIComponent(url)}`;
       if (urlDisplay) urlDisplay.textContent = url;
     }
   });
